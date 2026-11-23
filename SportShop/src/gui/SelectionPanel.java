@@ -131,11 +131,13 @@ public class SelectionPanel extends BasePanel {
      * Diese Methode baut die Liste links anhand der filter und der Sortierung auf
      */
     private void refreshArticleSelection() {
+
         Article selectedArticle = articleList.getSelectedValue(); // merkt sich die aktuelle Auswahl
-        SportType selectedSportType = (SportType) sportTypeFilter.getSelectedItem(); // liest den gewählten
-                                                                                     // Sportartfilter
-        Manufacturer selectedManufacturer = (Manufacturer) manufacturerFilter.getSelectedItem(); // liest den gewählten
-                                                                                                 // Herstellerfilter
+
+        SportType selectedSportType = (SportType) sportTypeFilter.getSelectedItem(); // liest den gewählten Sportartfilter
+
+        Manufacturer selectedManufacturer = (Manufacturer) manufacturerFilter.getSelectedItem(); // liest den gewählten Herstellerfilter
+        
         List<Article> matchingArticles = new ArrayList<>(); // sammelt die Artikel, die zu beiden Filtern passen
 
         for (Article article : loadedArticles) {
