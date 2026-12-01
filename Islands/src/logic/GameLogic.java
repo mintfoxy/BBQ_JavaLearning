@@ -8,8 +8,9 @@ import java.util.Arrays;
 public final class GameLogic {
 
     private final int[][] board; // Spielfeld mit 0 für Wasser und 1 für Land
-    
+
     private int islandCount; // aktuelle Anzahl der Inseln
+    private int sandCount; // aktuelle Anzahl der Sandflächen
 
     public GameLogic(int rows, int columns) {
 
@@ -33,11 +34,16 @@ public final class GameLogic {
 
         if (board[row][col] == 0) {
             board[row][col] = 1; // macht aus Wasser Land
-        } else {
-            board[row][col] = 0; // macht aus Land Wasser
+        }
+        else if (board[row][col] == 1) {
+            board[row][col] = 2; // macht aus Land Sand
+        } 
+        else if (board[row][col] == 2) {
+            board[row][col] = 0; // macht aus Sand Wasser
         }
 
         islandCount = IslandCounter.countIslands(board); // zählt die Inseln nach der Änderung neu
+        sandCount = IslandCounter.countSands(board); // zählt die Sandflächen nach der Änderung neu
     }
 
     public int getCellValue(int row, int col) {
@@ -50,6 +56,11 @@ public final class GameLogic {
         return islandCount; // gibt die zuletzt berechnete Anzahl der Inseln zurück
     }
 
+    public int getSandCount() {
+
+        return sandCount; // gibt die zuletzt berechnete Anzahl der Sandflächen zurück
+    }
+
     /**
      * Diese Methode setzt alle Zellen auf 0
      */
@@ -60,5 +71,6 @@ public final class GameLogic {
         }
 
         islandCount = 0; // setzt die Anzahl der Inseln auf 0
+        sandCount = 0; // setzt die Anzahl der Sandflächen auf 0
     }
 }

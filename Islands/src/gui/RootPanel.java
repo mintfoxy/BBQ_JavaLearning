@@ -32,7 +32,7 @@ public final class RootPanel extends JPanel {
     public RootPanel(GameDelegate delegate, int rows, int columns) {
 
         this.delegate = delegate; // speichert den übergebenen Delegate
-        
+
         buttons = new JButton[rows][columns]; // erstellt Platz für alle Schaltflächen
 
         setLayout(new BorderLayout(0, 8)); // lässt Platz zwischen Spielfeld und Bedienleiste
@@ -64,7 +64,9 @@ public final class RootPanel extends JPanel {
                 JButton button = new JButton(); // erstellt die Schaltfläche für diese Zelle
                 buttons[row][col] = button; // speichert die Schaltfläche an ihrer Position
 
-                button.setPreferredSize(new Dimension(GuiConstants.CELL_SIZE, GuiConstants.CELL_SIZE)); // setzt die ewünschte Zellgröße
+                button.setPreferredSize(new Dimension(GuiConstants.CELL_SIZE, GuiConstants.CELL_SIZE)); // setzt die
+                                                                                                        // ewünschte
+                                                                                                        // Zellgröße
                 button.setMargin(new Insets(0, 0, 0, 0)); // lässt mehr Platz für die Zahl
                 button.setFont(GuiConstants.FONT); // setzt die Schrift für die Zahl
                 button.setContentAreaFilled(false); // schaltet die normale Füllung der Schaltfläche aus
@@ -74,7 +76,8 @@ public final class RootPanel extends JPanel {
 
                 final int currentRow = row; // speichert die Zeile dieser Schaltfläche
                 final int currentCol = col; // speichert die Spalte dieser Schaltfläche
-                button.addActionListener(event -> delegate.onCellClicked(currentRow, currentCol)); // meldet den Klick mit Koordinaten
+                button.addActionListener(event -> delegate.onCellClicked(currentRow, currentCol)); // meldet den Klick
+                                                                                                   // mit Koordinaten
 
                 boardPanel.add(button); // fügt die Schaltfläche zum Spielfeld hinzu
             }
@@ -108,11 +111,12 @@ public final class RootPanel extends JPanel {
 
     /**
      * Diese Methode aktualisiert die Zahl und die Hintergrundfarbe einer Zelle:
-     * zeigt 0 auf blauem Hintergrund für Wasser und 1 auf grünem Hintergrund für Land an.
+     * zeigt 0 auf blauem Hintergrund für Wasser und 1 auf grünem Hintergrund für
+     * Land an.
      *
      * @param row   Zeilenindex der Zelle
      * @param col   Spaltenindex der Zelle
-     * @param value 0 für Wasser oder 1 für Land
+     * @param value 0 für Wasser, 1 für Land, 2 für Sand
      */
     public void setCellValue(int row, int col, int value) {
 
@@ -121,8 +125,10 @@ public final class RootPanel extends JPanel {
 
         if (value == 0) { // prüft, ob die Zelle Wasser ist
             button.setBackground(GuiConstants.WATER_COLOR); // färbt die Zelle blau
-        } else {
+        } else if (value == 1) {
             button.setBackground(GuiConstants.LAND_COLOR); // färbt die Zelle grün
+        } else if (value == 2) {
+            button.setBackground(GuiConstants.SAND_COLOR); // färbt die Zelle gelb
         }
     }
 
@@ -140,11 +146,12 @@ public final class RootPanel extends JPanel {
 
     /**
      * Diese Methode zeigt die Anzahl der Inseln als Popup an
+     * 
      * @param count
      */
-    public void showResult(int count) {
-
-        JOptionPane.showMessageDialog(this, "Anzahl der Inseln: " + count, "Ergebnis", // zeigt die Anzahl im Dialog
-                JOptionPane.INFORMATION_MESSAGE); // zeigt einen Infodialog mit OK
+    public void showResult(int islandCount, int sandCount) {
+        JOptionPane.showMessageDialog(
+                this, "Anzahl der Inseln: " + islandCount + "\n"+ "Anzahl der Sandzellen: " + sandCount, "Ergebnis",
+                JOptionPane.INFORMATION_MESSAGE);
     }
 }

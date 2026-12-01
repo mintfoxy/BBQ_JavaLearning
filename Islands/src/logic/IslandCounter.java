@@ -31,10 +31,28 @@ final class IslandCounter {
         return islandCount; // gibt die Anzahl der Inseln zurück
     }
 
+    static int countSands(int[][] board){
+
+        boolean[][] visited = new boolean[board.length][board[0].length]; // merkt sich besuchte Landzellen
+        int sandCount = 0; // beginnt bei null Inseln
+
+        for (int row = 0; row < board.length; row++) { // geht alle Zeilen durch
+            for (int col = 0; col < board[row].length; col++) { // geht alle Spalten dieser Zeile durch
+                if (board[row][col] == 2 && !visited[row][col]) { // findet Land, das noch nicht besucht wurde
+                    sandCount++; // zählt eine neue Sandfläche
+                    visitLand(board, visited, row, col); // markiert alle Landzellen dieser Sandfläche
+                }
+            }
+        }
+
+        return sandCount; // gibt die Anzahl der Sandflächen zurück
+
+    }
+
     /**
      * diese Methode markiert alle Landzellen, die zur selben Insel gehören
      * 
-     * @param board   0 für Wasser, 1 für Land
+     * @param board   0 für Wasser, 1 für Land, 2 für Sand
      * @param visited Matrix mit den bereits besuchten Landzellen
      * @param row     Zeile der aktuellen Zelle
      * @param col     Spalte der aktuellen Zelle

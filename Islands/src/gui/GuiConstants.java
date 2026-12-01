@@ -10,6 +10,7 @@ final class GuiConstants {
     static final Font FONT = new Font("Helvetica", Font.PLAIN, 14); // Schrift für die Zahlen in den Zellen
     static final Color WATER_COLOR = new Color(136, 204, 221); // Hintergrundfarbe für Wasser
     static final Color LAND_COLOR = new Color(53, 53, 53); // Hintergrundfarbe für Land
+    static final Color SAND_COLOR = new Color(255, 248, 0); // Hintergrundfarbe für Sand
 
     private GuiConstants() {
     }

@@ -86,7 +86,7 @@ public final class App implements GameDelegate {
     @Override
     public void onCalculateClicked() {
 
-        rootPanel.showResult(gameLogic.getIslandCount()); // zeigt die aktuelle Anzahl der Inseln an
+        rootPanel.showResult(gameLogic.getIslandCount(), gameLogic.getSandCount()); // zeigt die aktuelle Anzahl der Inseln an
     }
 
     /**
